@@ -19,7 +19,7 @@ Sales teams and agencies spend hours opening websites, deciding "is this a fit?"
 ## Quick Start
 
 ```bash
-git clone https://github.com/<your-username>/leadpulse && cd leadpulse
+git clone https://github.com/Hamza567b/Lead-Pulse && cd Lead-Pulse
 cp .env.example .env          # 1. add your API key and pick LLM_PROVIDER
 docker compose up --build     # 2. build and start
 # 3. open http://localhost:8000
