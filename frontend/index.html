@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadPulse</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="pulse" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true">
+        <polyline points="1,13 9,13 12,4 17,21 21,13 31,13" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark">LeadPulse</span>
+    </div>
+    <p class="engine" id="engine" role="status"></p>
+  </header>
+
+  <main class="layout">
+    <aside class="rail">
+      <form id="run-form" novalidate>
+        <fieldset>
+          <legend>Who do you sell to?</legend>
+          <label>What you sell
+            <textarea name="what_you_sell" rows="3" maxlength="1000"
+              placeholder="Temperature sensors that alert food distributors before a shipment spoils"></textarea>
+          </label>
+          <label>Target industries
+            <input name="target_industries" maxlength="1000" placeholder="Food distribution, grocery, pharma logistics">
+          </label>
+          <label>Company size
+            <input name="company_size" maxlength="1000" placeholder="50 to 500 employees">
+          </label>
+          <label>Buying signals
+            <textarea name="signals" rows="2" maxlength="1000"
+              placeholder="Runs its own fleet, mentions compliance or audits, hiring in operations"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Leads</legend>
+          <div class="seg">
+            <input type="radio" name="mode" id="mode-csv" value="csv" checked>
+            <label for="mode-csv">CSV file</label>
+            <input type="radio" name="mode" id="mode-single" value="single">
+            <label for="mode-single">Single website</label>
+          </div>
+
+          <div id="pane-csv">
+            <label class="drop" for="csv-file">
+              <span id="file-label">Choose a CSV file</span>
+              <input type="file" id="csv-file" accept=".csv,text/csv">
+            </label>
+            <p class="hint">Columns: Company Name, Website URL, Contact Name, Role.
+              <a href="/api/sample.csv">Download a sample</a>.</p>
+          </div>
+
+          <div id="pane-single" hidden>
+            <label>Website
+              <input id="single-url" placeholder="example.com" autocomplete="off">
+            </label>
+            <label>Company name <span class="opt">optional</span>
+              <input id="single-company" maxlength="200">
+            </label>
+            <div class="pair">
+              <label>Contact <span class="opt">optional</span>
+                <input id="single-contact" maxlength="200">
+              </label>
+              <label>Role <span class="opt">optional</span>
+                <input id="single-role" maxlength="200">
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn primary" id="submit">Analyze</button>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+    </aside>
+
+    <section class="results" aria-live="polite">
+      <div class="empty" id="empty">
+        <h2>Your scored leads show up here</h2>
+        <p>Describe your ideal customer, add a CSV or a single website, and press Analyze.
+          Each lead gets a fit score from 1 to 10, the likely pain points, a short cold email and a LinkedIn message.</p>
+      </div>
+
+      <div class="progress" id="progress" hidden>
+        <div class="track"><span id="bar-fill"></span></div>
+        <p id="progress-text"></p>
+        <ul class="warnings" id="warnings"></ul>
+      </div>
+
+      <div class="toolbar" id="toolbar" hidden>
+        <label>Minimum score
+          <select id="min-score"></select>
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="score">Highest score</option>
+            <option value="row">CSV order</option>
+          </select>
+        </label>
+        <span class="count" id="count"></span>
+        <a class="btn" id="download" href="#">Download CSV</a>
+      </div>
+
+      <div class="table-wrap" id="table-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Company</th>
+              <th scope="col">Fit</th>
+              <th scope="col">What they do</th>
+              <th scope="col"><span class="sr">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
