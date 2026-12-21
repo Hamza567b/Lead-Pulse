@@ -1,0 +1,9 @@
+services:
+  leadpulse:
+    build: .
+    image: leadpulse:latest
+    env_file: .env
+    ports:
+      # Bound to localhost only. Change to "${PORT:-8000}:8000" to expose it on your network.
+      - "127.0.0.1:${PORT:-8000}:8000"
+    restart: unless-stopped
